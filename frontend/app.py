@@ -1,7 +1,7 @@
 import streamlit as st
 
 # ==================================================
-# 1. PAGE CONFIGURATION
+# 1. PAGE CONFIGURATIONgit branch
 # ==================================================
 
 st.set_page_config(
@@ -21,6 +21,7 @@ if "messages" not in st.session_state:
 if "customer_id" not in st.session_state:
     st.session_state.customer_id = "customer_001"
 
+
 # ==================================================
 # 3. PROFESSIONAL CUSTOM CSS
 # ==================================================
@@ -28,19 +29,16 @@ if "customer_id" not in st.session_state:
 st.markdown("""
 <style>
 
-/* Main website background */
 .stApp {
     background-color: #F3F6FC;
     color: #1E293B;
 }
 
-/* Main content */
 .block-container {
     max-width: 1250px;
-    padding: 2rem 2rem 2rem 2rem;
+    padding: 2rem;
 }
 
-/* Sidebar */
 [data-testid="stSidebar"] {
     background-color: #172554;
 }
@@ -49,14 +47,27 @@ st.markdown("""
     color: #FFFFFF !important;
 }
 
-/* Sidebar input */
 [data-testid="stSidebar"] input {
     background-color: #FFFFFF !important;
     color: #172554 !important;
+    -webkit-text-fill-color: #172554 !important;
     border-radius: 8px;
 }
 
-/* Main title */
+.memory-status {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+    padding: 12px;
+    border: 1px solid #DCE5F2;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.memory-status span {
+    color: #000000 !important;
+}
+
 .main-title {
     color: #1E3A8A !important;
     font-size: 34px;
@@ -64,35 +75,31 @@ st.markdown("""
     margin-bottom: 5px;
 }
 
-/* Subtitle */
 .subtitle {
     color: #64748B !important;
     font-size: 16px;
 }
 
-/* Headings */
 .main h2, .main h3 {
     color: #1E3A8A !important;
 }
 
-/* Normal text */
 .main p {
     color: #334155;
 }
 
-/* Information cards */
 .info-card {
     background-color: #FFFFFF;
     border: 1px solid #DCE5F2;
     border-radius: 14px;
     padding: 22px;
     min-height: 135px;
-    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.07);
+    box-shadow: 0 4px 12px rgba(30,58,138,0.07);
 }
 
 .info-card:hover {
     border-color: #60A5FA;
-    box-shadow: 0 5px 16px rgba(30, 58, 138, 0.12);
+    box-shadow: 0 5px 16px rgba(30,58,138,0.12);
 }
 
 .info-card h4 {
@@ -106,7 +113,6 @@ st.markdown("""
     line-height: 1.6;
 }
 
-/* Chat messages */
 [data-testid="stChatMessage"] {
     background-color: #FFFFFF !important;
     border: 1px solid #DCE5F2;
@@ -115,13 +121,11 @@ st.markdown("""
     margin-bottom: 12px;
 }
 
-/* Chat message text */
 [data-testid="stChatMessage"] p {
     color: #1E293B !important;
     font-size: 15px;
 }
 
-/* Chat input */
 [data-testid="stBottom"] {
     background-color: #F3F6FC !important;
 }
@@ -143,7 +147,6 @@ st.markdown("""
     opacity: 1 !important;
 }
 
-/* Buttons */
 .stButton button {
     background-color: #2563EB !important;
     color: #FFFFFF !important;
@@ -157,12 +160,10 @@ st.markdown("""
     background-color: #1D4ED8 !important;
 }
 
-/* Divider */
 hr {
     border-color: #CBD5E1 !important;
 }
 
-/* Footer */
 .footer {
     background-color: #E8EEF9;
     border: 1px solid #DCE5F2;
@@ -210,7 +211,11 @@ with st.sidebar:
 
     st.markdown("## 🧠 Memory Status")
 
-    st.success("Ready for memory system integration")
+    st.markdown("""
+    <div class="memory-status">
+        <span>✓ Ready for memory system integration</span>
+    </div>
+    """, unsafe_allow_html=True)
 
     st.info(
         "Your previous conversations will be "
@@ -249,17 +254,15 @@ with st.sidebar:
 # 5. MAIN WEBSITE HEADER
 # ==================================================
 
-st.markdown(
-    """
-    <div class="main-title">
-        🤖 Smart Customer Support Agent
-    </div>
-    <div class="subtitle">
-        Your intelligent assistant for personalized customer support.
-    </div>
-    """,
-    unsafe_allow_html=True
-)
+st.markdown("""
+<div class="main-title">
+    🤖 Smart Customer Support Agent
+</div>
+
+<div class="subtitle">
+    Your intelligent assistant for personalized customer support.
+</div>
+""", unsafe_allow_html=True)
 
 st.divider()
 
@@ -283,50 +286,37 @@ st.write(
 col1, col2, col3 = st.columns(3)
 
 with col1:
-
-    st.markdown(
-        """
-        <div class="info-card">
-            <h4>🤖 AI Assistant</h4>
-            <p>
-                Intelligent customer support interface
-                designed to assist customers.
-            </p>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
+    st.markdown("""
+    <div class="info-card">
+        <h4>🤖 AI Assistant</h4>
+        <p>
+            Intelligent customer support interface
+            designed to assist customers.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
 with col2:
-
-    st.markdown(
-        """
-        <div class="info-card">
-            <h4>🧠 Smart Memory</h4>
-            <p>
-                Ready for integration with the
-                Hindsight memory system.
-            </p>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
+    st.markdown("""
+    <div class="info-card">
+        <h4>🧠 Smart Memory</h4>
+        <p>
+            Ready for integration with the
+            Hindsight memory system.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
 with col3:
-
-    st.markdown(
-        """
-        <div class="info-card">
-            <h4>💬 Chat Support</h4>
-            <p>
-                Interactive chat interface for
-                customer conversations.
-            </p>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
-
+    st.markdown("""
+    <div class="info-card">
+        <h4>💬 Chat Support</h4>
+        <p>
+            Interactive chat interface for
+            customer conversations.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
 st.divider()
 
@@ -341,13 +331,9 @@ st.write(
     "Start a conversation by typing your question below."
 )
 
-
-# Display previous messages
-
 for message in st.session_state.messages:
 
     with st.chat_message(message["role"]):
-
         st.write(message["content"])
 
 
@@ -361,14 +347,10 @@ user_input = st.chat_input(
 
 if user_input:
 
-    # Save customer message
-
     st.session_state.messages.append({
         "role": "user",
         "content": user_input
     })
-
-    # Temporary demo response
 
     response = (
         "Thank you for contacting Smart Customer Support! 😊\n\n"
@@ -378,8 +360,6 @@ if user_input:
         "Soon, I will provide personalized answers "
         "based on your previous conversations."
     )
-
-    # Save assistant response
 
     st.session_state.messages.append({
         "role": "assistant",
@@ -395,30 +375,27 @@ if user_input:
 
 st.divider()
 
-st.markdown(
-    """
-    <div class="footer">
+st.markdown("""
+<div class="footer">
 
-        <div class="footer-title">
-            🤖 Smart Customer Support Agent
-        </div>
-
-        <div class="footer-text">
-            AI Powered Customer Experience
-        </div>
-
-        <br>
-
-        <div class="footer-text">
-            © 2026 Smart Customer Support Agent.
-            All Rights Reserved.
-        </div>
-
-        <div class="footer-text">
-            Frontend Version 1.0
-        </div>
-
+    <div class="footer-title">
+        🤖 Smart Customer Support Agent
     </div>
-    """,
-    unsafe_allow_html=True
-)
+
+    <div class="footer-text">
+        AI Powered Customer Experience
+    </div>
+
+    <br>
+
+    <div class="footer-text">
+        © 2026 Smart Customer Support Agent.
+        All Rights Reserved.
+    </div>
+
+    <div class="footer-text">
+        Frontend Version 1.0
+    </div>
+
+</div>
+""", unsafe_allow_html=True)
