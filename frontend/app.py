@@ -1,12 +1,12 @@
 import streamlit as st
 
 # ==================================================
-# 1. PAGE CONFIGURATIONgit branch
+# 1. PAGE CONFIGURATION
 # ==================================================
 
 st.set_page_config(
     page_title="Smart Customer Support Agent",
-    page_icon="🤖",
+    page_icon="🤖"
     layout="wide",
     initial_sidebar_state="expanded"
 )
