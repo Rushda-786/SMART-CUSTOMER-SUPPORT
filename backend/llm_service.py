@@ -1,16 +1,19 @@
-
-import os
+﻿import os
+from pathlib import Path
 from dotenv import load_dotenv
 from google import genai
 
-# Load the API key from the .env file
-load_dotenv()
+# Locate backend/.env
+BACKEND_DIR = Path(__file__).resolve().parent
+ENV_FILE = BACKEND_DIR / ".env"
+
+load_dotenv(ENV_FILE)
 
 api_key = os.getenv("GEMINI_API_KEY")
 
 if not api_key:
     raise RuntimeError(
-        "GEMINI_API_KEY is missing. Please check your backend/.env file."
+        "GEMINI_API_KEY is missing. Check backend/.env"
     )
 
 # Connect to Gemini

@@ -3,12 +3,12 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-from memory_service import (
+from backend.memory_service import (
     retrieve_conversation,
     remember_conversation
 )
 
-from llm_service import generate_answer
+from backend.llm_service import generate_answer
 
 
 app = FastAPI(
@@ -69,3 +69,4 @@ def health():
     return {
         "status": "healthy"
     }
+

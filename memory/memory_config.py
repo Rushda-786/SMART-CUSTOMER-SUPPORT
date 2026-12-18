@@ -1,24 +1,22 @@
 
 import os
+from pathlib import Path
 from dotenv import load_dotenv
 
-# Load environment variables from .env
-load_dotenv()
+# Locate the project folder
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
-# Read Hindsight API URL
-HINDSIGHT_API_URL = os.getenv(
-    "HINDSIGHT_API_URL"
-)
+# Load environment variables from backend/.env
+ENV_FILE = PROJECT_ROOT / "backend" / ".env"
+load_dotenv(ENV_FILE)
 
-# Read Hindsight API key
-HINDSIGHT_API_KEY = os.getenv(
-    "HINDSIGHT_API_KEY"
-)
+# Read Hindsight API settings
+HINDSIGHT_API_URL = os.getenv("HINDSIGHT_API_URL")
+HINDSIGHT_API_KEY = os.getenv("HINDSIGHT_API_KEY")
 
-# Check whether URL exists
+# Validate configuration
 if not HINDSIGHT_API_URL:
-    raise ValueError("Hindsight URL is missing")
+    raise ValueError("Hindsight URL is missing. Check backend/.env")
 
-# Check whether API key exists
 if not HINDSIGHT_API_KEY:
-    raise ValueError("Hindsight API key is missing")
+    raise ValueError("Hindsight API key is missing. Check backend/.env")
